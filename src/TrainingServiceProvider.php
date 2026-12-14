@@ -4,13 +4,12 @@ declare(strict_types=1);
 
 namespace Moox\Training;
 
-use Moox\Training\Commands\InstallCommand;
+use Moox\Core\MooxServiceProvider;
 use Spatie\LaravelPackageTools\Package;
-use Spatie\LaravelPackageTools\PackageServiceProvider;
 
-class TrainingServiceProvider extends PackageServiceProvider
+class TrainingServiceProvider extends MooxServiceProvider
 {
-    public function configurePackage(Package $package): void
+    public function configureMoox(Package $package): void
     {
         $package
             ->name('trainings')
@@ -31,7 +30,6 @@ class TrainingServiceProvider extends PackageServiceProvider
                 'foreigns_for_training_invitations_table',
                 'foreigns_for_trainingables_table',
                 'foreigns_for_trainings_table',
-            ])
-            ->hasCommand(InstallCommand::class);
+            ]);
     }
 }

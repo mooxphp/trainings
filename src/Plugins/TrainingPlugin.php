@@ -1,25 +1,27 @@
 <?php
 
-namespace Moox\Training;
+declare(strict_types=1);
+
+namespace Moox\Training\Plugins;
 
 use Filament\Contracts\Plugin;
 use Filament\Panel;
 use Filament\Support\Concerns\EvaluatesClosures;
-use Moox\Training\Resources\TrainingTypeResource;
+use Moox\Training\Resources\TrainingResource;
 
-class TrainingTypePlugin implements Plugin
+class TrainingPlugin implements Plugin
 {
     use EvaluatesClosures;
 
     public function getId(): string
     {
-        return 'training-types';
+        return 'trainings';
     }
 
     public function register(Panel $panel): void
     {
         $panel->resources([
-            TrainingTypeResource::class,
+            TrainingResource::class,
         ]);
     }
 
